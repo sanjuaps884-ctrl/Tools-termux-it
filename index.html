@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termux Tools & Information Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c2461, #1e3799);
+            color: #f5f5f5;
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px 0;
+            text-align: center;
+            border-bottom: 3px solid #4a69bd;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #4fc3f7;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #81d4fa;
+            margin-bottom: 20px;
+        }
+        
+        .termux-icon {
+            color: #00e676;
+            margin-right: 10px;
+        }
+        
+        .intro {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4a69bd;
+        }
+        
+        h2 {
+            color: #4fc3f7;
+            border-bottom: 2px solid #4a69bd;
+            padding-bottom: 10px;
+            margin: 30px 0 20px;
+        }
+        
+        h3 {
+            color: #81d4fa;
+            margin: 20px 0 10px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tools-list {
+            list-style-type: none;
+        }
+        
+        .tools-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+        
+        .tools-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .tool-icon {
+            color: #00e676;
+            margin-right: 15px;
+            width: 25px;
+        }
+        
+        .terminal-simulator {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            height: 350px;
+            overflow-y: auto;
+            margin: 25px 0;
+            border: 1px solid #333;
+        }
+        
+        .terminal-header {
+            background: #333;
+            padding: 10px;
+            border-radius: 8px 8px 0 0;
+            margin: -20px -20px 20px -20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .terminal-dots {
+            display: flex;
+            gap: 8px;
+            margin-right: 15px;
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+        
+        .terminal-title {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        .terminal-line {
+            margin-bottom: 10px;
+        }
+        
+        .terminal-prompt {
+            color: #00e676;
+        }
+        
+        .terminal-command {
+            color: #f5f5f5;
+        }
+        
+        .terminal-output {
+            color: #81d4fa;
+            margin-left: 20px;
+        }
+        
+        .code-block {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #4a69bd;
+        }
+        
+        .code-comment {
+            color: #6a9955;
+        }
+        
+        .code-keyword {
+            color: #569cd6;
+        }
+        
+        .code-string {
+            color: #ce9178;
+        }
+        
+        .code-function {
+            color: #dcdcaa;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #4a69bd;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #1e3799;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .info-box {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .info-box i {
+            font-size: 2.5rem;
+            color: #4fc3f7;
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #81d4fa;
+        }
+        
+        .tip-box {
+            background: rgba(79, 195, 247, 0.1);
+            border-left: 5px solid #4fc3f7;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning-box {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-terminal termux-icon"></i> Termux Tools & Information</h1>
+            <p class="tagline">A comprehensive guide to using Termux on Android for development and ethical hacking</p>
+            <a href="#terminal-simulator" class="btn">Try Terminal Simulator</a>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="intro">
+            <h2>What is Termux?</h2>
+            <p>Termux is an Android terminal emulator and Linux environment application that works directly with no rooting or setup required. It provides a powerful command-line interface on your Android device, allowing you to run thousands of Linux packages and development tools.</p>
+        </section>
+        
+        <div class="content-grid">
+            <section class="card">
+                <h2><i class="fas fa-tools"></i> Essential Termux Tools</h2>
+                <ul class="tools-list">
+                    <li><i class="fas fa-code tool-icon"></i> <strong>Git</strong> - Version control system for tracking code changes</li>
+                    <li><i class="fas fa-network-wired tool-icon"></i> <strong>Nmap</strong> - Network exploration and security auditing</li>
+                    <li><i class="fas fa-key tool-icon"></i> <strong>OpenSSH</strong> - Secure shell for remote access</li>
+                    <li><i class="fas fa-code tool-icon"></i> <strong>Python</strong> - Versatile programming language with extensive libraries</li>
+                    <li><i class="fas fa-database tool-icon"></i> <strong>SQLite</strong> - Lightweight database management</li>
+                    <li><i class="fas fa-file-code tool-icon"></i> <strong>Vim/Nano</strong> - Text editors for code and configuration</li>
+                    <li><i class="fas fa-wifi tool-icon"></i> <strong>Net-tools</strong> - Network diagnostics and configuration</li>
+                    <li><i class="fas fa-shield-alt tool-icon"></i> <strong>Hydra</strong> - Password cracking tool (for ethical use)</li>
+                </ul>
+            </section>
+            
+            <section class="card">
+                <h2><i class="fas fa-info-circle"></i> Getting Started</h2>
+                <h3>Installation</h3>
+                <p>Termux is available on Google Play Store and F-Droid. After installation, run these commands to set up:</p>
+                
+                <div class="code-block">
+                    <span class="terminal-prompt">$ </span><span class="terminal-command">pkg update && pkg upgrade</span><br>
+                    <span class="code-comment"># Update package lists and upgrade installed packages</span><br><br>
+                    
+                    <span class="terminal-prompt">$ </span><span class="terminal-command">pkg install git python nmap</span><br>
+                    <span class="code-comment"># Install essential tools</span><br><br>
+                    
+                    <span class="terminal-prompt">$ </span><span class="terminal-command">termux-setup-storage</span><br>
+                    <span class="code-comment"># Grant storage access to Termux</span>
+                </div>
+                
+                <h3>Basic Commands</h3>
+                <p>Termux uses the same commands as standard Linux distributions:</p>
+                
+                <div class="code-block">
+                    <span class="terminal-prompt">$ </span><span class="terminal-command">ls</span><br>
+                    <span class="code-comment"># List directory contents</span><br><br>
+                    
+                    <span class="terminal-prompt">$ </span><span class="terminal-command">cd folder_name</span><br>
+                    <span class="code-comment"># Change directory</span><br><br>
+                    
+                    <span class="terminal-prompt">$ </span><span class="terminal-command">pkg search tool_name</span><br>
+                    <span class="code-comment"># Search for available packages</span>
+                </div>
+            </section>
+        </div>
+        
+        <section id="terminal-simulator">
+            <h2><i class="fas fa-laptop-code"></i> Termux Terminal Simulator</h2>
+            <p>Try these simulated Termux commands to understand how it works. Click on a command below to run it in the simulator.</p>
+            
+            <div class="terminal-simulator">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <div class="terminal-dot dot-red"></div>
+                        <div class="terminal-dot dot-yellow"></div>
+                        <div class="terminal-dot dot-green"></div>
+                    </div>
+                    <div class="terminal-title">termux@android: ~</div>
+                </div>
+                
+                <div id="terminal-output">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">termux@android:~$ </span>
+                        <span class="terminal-command" id="current-command">Welcome to Termux! Type 'help' for basic information.</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output" id="command-output">This is a simulated terminal. Click commands below to try them out.</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">termux@android:~$ </span>
+                        <span class="terminal-command" id="active-command"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-buttons">
+                <button class="btn" onclick="runCommand('pwd')">pwd</button>
+                <button class="btn" onclick="runCommand('ls -la')">ls -la</button>
+                <button class="btn" onclick="runCommand('python --version')">python --version</button>
+                <button class="btn" onclick="runCommand('nmap --help')">nmap --help</button>
+                <button class="btn" onclick="runCommand('date')">date</button>
+                <button class="btn" onclick="runCommand('clear')">clear</button>
+            </div>
+        </section>
+        
+        <div class="info-grid">
+            <div class="info-box">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Portable</h3>
+                <p>Carry a Linux environment in your pocket. No need for a laptop for basic tasks.</p>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Security Tools</h3>
+                <p>Run ethical hacking tools like Nmap, Hydra, and SQLmap directly on Android.</p>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-code"></i>
+                <h3>Development</h3>
+                <p>Write and run Python, JavaScript, C, and other programming languages.</p>
+            </div>
+        </div>
+        
+        <section>
+            <h2><i class="fas fa-exclamation-triangle"></i> Important Notes</h2>
+            
+            <div class="tip-box">
+                <h3><i class="fas fa-lightbulb"></i> Pro Tips</h3>
+                <ul>
+                    <li>Use <code>termux-chroot</code> for a more complete Linux environment</li>
+                    <li>Install <code>termux-api</code> to interact with Android features from terminal</li>
+                    <li>Use <code>pkg install proot</code> to run distributions like Ubuntu</li>
+                    <li>Backup your Termux environment with <code>tar -zcf /sdcard/termux-backup.tar.gz -C /data/data/com.termux/files ./</code></li>
+                </ul>
+            </div>
+            
+            <div class="warning-box">
+                <h3><i class="fas fa-exclamation-circle"></i> Ethical Use</h3>
+                <p>Termux provides powerful tools that should only be used ethically and legally:</p>
+                <ul>
+                    <li>Only test systems you own or have permission to test</li>
+                    <li>Respect privacy and data protection laws</li>
+                    <li>Use knowledge to improve security, not exploit vulnerabilities</li>
+                    <li>Many tools are for educational purposes only</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section>
+            <h2><i class="fas fa-code"></i> Sample Python Script for Termux</h2>
+            <p>Here's a simple network scanner you can run in Termux (requires nmap installed):</p>
+            
+            <div class="code-block">
+                <span class="code-comment">#!/usr/bin/env python3</span><br>
+                <span class="code-comment"># Simple network scanner for Termux</span><br>
+                <span class="code-keyword">import</span> os<br>
+                <span class="code-keyword">import</span> sys<br><br>
+                
+                <span class="code-function">def</span> <span class="code-keyword">main</span>():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># Get target IP from user</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;target = input(<span class="code-string">"Enter target IP: "</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">f"Scanning {target}..."</span>)<br><br>
+                
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># Run nmap scan</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;os.system(<span class="code-string">f"nmap -sV {target}"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"Scan completed!"</span>)<br><br>
+                
+                <span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;main()<br>
+            </div>
+            
+            <p>Save this as <code>scanner.py</code> and run with <code>python scanner.py</code> in Termux.</p>
+        </section>
+        
+        <footer>
+            <p>Termux Tools & Information Guide | Created for educational purposes</p>
+            <p>Termux is available on <a href="https://termux.com/" style="color:#4fc3f7;">termux.com</a> and F-Droid</p>
+            <p style="margin-top: 15px; font-size: 0.9rem;">Always use these tools responsibly and ethically.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Terminal simulator functionality
+        const commandOutputs = {
+            'pwd': '/data/data/com.termux/files/home',
+            'ls -la': 'total 48<br>drwx------ 6 u0_a123 u0_a123 4096 Jun 15 10:30 .<br>drwx------ 3 u0_a123 u0_a123 4096 Jun 10 14:22 ..<br>-rw------- 1 u0_a123 u0_a123  155 Jun 12 09:15 .bashrc<br>drwx------ 2 u0_a123 u0_a123 4096 Jun 15 10:30 .termux<br>drwx------ 3 u0_a123 u0_a123 4096 Jun 14 16:45 storage<br>drwx------ 2 u0_a123 u0_a123 4096 Jun 13 11:20 python-scripts<br>-rw-r--r-- 1 u0_a123 u0_a123  412 Jun 15 09:45 scanner.py',
+            'python --version': 'Python 3.11.2',
+            'nmap --help': 'Nmap 7.93 ( https://nmap.org )<br>Usage: nmap [Scan Type(s)] [Options] {target specification}<br>TARGET SPECIFICATION:<br>  Can pass hostnames, IP addresses, networks, etc.<br>  Ex: scanme.nmap.org, microsoft.com/24, 192.168.0.1; 10.0.0-255.1-254<br>  -iL &lt;inputfilename&gt;: Input from list of hosts/networks<br>  -iR &lt;num hosts&gt;: Choose random targets<br>  --exclude &lt;host1[,host2][,host3],...&gt;: Exclude hosts/networks<br>  --excludefile &lt;exclude_file&gt;: Exclude list from file',
+            'date': 'Mon Jun 15 11:45:23 UTC 2023',
+            'clear': '',
+            'help': 'Termux is a Linux terminal emulator for Android.<br><br>Basic commands:<br>  pkg install &lt;package&gt;  - Install a package<br>  pkg search &lt;query&gt;    - Search for packages<br>  pkg upgrade            - Upgrade all packages<br>  cd &lt;directory&gt;         - Change directory<br>  ls                     - List files<br>  cp &lt;source&gt; &lt;dest&gt;     - Copy files<br>  mv &lt;source&gt; &lt;dest&gt;     - Move/rename files<br>  rm &lt;file&gt;              - Remove files<br><br>For more info: https://termux.com/help'
+        };
+        
+        function runCommand(command) {
+            const activeCommand = document.getElementById('active-command');
+            const currentCommand = document.getElementById('current-command');
+            const outputElement = document.getElementById('command-output');
+            
+            // Set the active command
+            activeCommand.textContent = command;
+            
+            // If clear command, clear the terminal
+            if (command === 'clear') {
+                document.getElementById('terminal-output').innerHTML = `
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <div class="terminal-dot dot-red"></div>
+                            <div class="terminal-dot dot-yellow"></div>
+                            <div class="terminal-dot dot-green"></div>
+                        </div>
+                        <div class="terminal-title">termux@android: ~</div>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">termux@android:~$ </span>
+                        <span class="terminal-command" id="active-command"></span>
+                    </div>
+                `;
+                // Reattach the active command element
+                setTimeout(() => {
+                    document.getElementById('active-command').textContent = '';
+                }, 10);
+                return;
+            }
+            
+            // Get output for the command
+            const output = commandOutputs[command] || `Command '${command}' not found. Type 'help' for available commands.`;
+            
+            // Update the output
+            outputElement.innerHTML = output;
+            
+            // Add a new prompt line after a short delay
+            setTimeout(() => {
+                const terminalOutput = document.getElementById('terminal-output');
+                const newLine = document.createElement('div');
+                newLine.className = 'terminal-line';
+                newLine.innerHTML = `<span class="terminal-prompt">termux@android:~$ </span><span class="terminal-command" id="active-command"></span>`;
+                terminalOutput.appendChild(newLine);
+                
+                // Scroll to bottom
+                const terminalSimulator = document.querySelector('.terminal-simulator');
+                terminalSimulator.scrollTop = terminalSimulator.scrollHeight;
+                
+                // Clear the active command
+                activeCommand.textContent = '';
+            }, 300);
+        }
+        
+        // Initialize with help command
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.getElementById('current-command').textContent = 'help';
+                document.getElementById('command-output').innerHTML = commandOutputs['help'];
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
